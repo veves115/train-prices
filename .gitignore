@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+monitor.log
+*.md
+*_referencia.py
+renfe_paso2.py
+cfg_demo.json

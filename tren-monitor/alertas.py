@@ -5,7 +5,7 @@ from email.mime.text import MIMEText
 def enviar_alerta(config: dict, cuerpo: str, asunto: str = "Alerta de precios Madrid-Valencia") -> None:
     msg = MIMEText(cuerpo, "plain", "utf-8")
     msg["Subject"] = asunto
-    msg["From"] = config["gmail_user"]
+    msg["From"] = f'{config.get("remitente_nombre", "Monitor de Trenes")} <{config["gmail_user"]}>'
     msg["To"] = config["destino_email"]
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:

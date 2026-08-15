@@ -1,0 +1,12 @@
+services:
+  tren-monitor:
+    build: ./tren-monitor
+    container_name: tren-monitor
+    env_file: .env
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - ./tren-monitor/precios.json:/app/precios.json
+      - ./tren-monitor/ultimo_email.json:/app/ultimo_email.json
+      - ./tren-monitor/monitor.log:/app/monitor.log
+    restart: unless-stopped
